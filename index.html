@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aneka Jajanan Lestari — Menu dan harga</title>
+  <meta name="description" content="Daftar menu dan harga Aneka Jajanan Lestari: seblak, telor gulung, makaroni telur, aneka Indomie, minuman sasetan, dan lemon tea.">
+  <meta name="theme-color" content="#1f7a6d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Lilita+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Pasang tema lebih awal supaya layar tidak berkedip saat dimuat.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="hero">
+    <div class="awning" aria-hidden="true"></div>
+    <div class="awning-fringe" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-actions">
+        <button type="button" class="btn-ghost" id="qr-open">QR code</button>
+        <button type="button" class="btn-ghost" id="theme-toggle" aria-pressed="false">Mode gelap</button>
+      </div>
+      <h1 id="shop-name">Aneka Jajanan Lestari</h1>
+      <p class="tagline" id="shop-tagline"></p>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <label class="search" for="search">
+        <span class="visually-hidden">Cari menu</span>
+        <input id="search" type="search" placeholder="Cari menu, misalnya seblak" autocomplete="off">
+      </label>
+      <div class="chips" id="chips" role="group" aria-label="Kategori menu"></div>
+    </div>
+  </div>
+
+  <main>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div id="menu"></div>
+  </main>
+
+  <footer class="footer">
+    <p>Harga bisa berubah sewaktu-waktu.</p>
+  </footer>
+
+  <dialog id="qr-dialog" aria-labelledby="qr-title">
+    <h2 id="qr-title">QR code menu</h2>
+    <p class="qr-help">Scan untuk membuka daftar menu ini di HP.</p>
+    <div id="qr-box" class="qr-box"></div>
+    <p class="qr-url" id="qr-url"></p>
+    <p class="qr-warn" id="qr-warn" hidden>Halaman ini belum online, jadi QR code ini hanya berlaku di komputermu. Buat ulang setelah web terpasang di GitHub Pages.</p>
+    <div class="qr-actions">
+      <button type="button" class="btn-solid" id="qr-download">Unduh PNG</button>
+      <button type="button" class="btn-outline" id="qr-close">Tutup</button>
+    </div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
