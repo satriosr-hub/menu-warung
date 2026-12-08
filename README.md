@@ -1,20 +1,47 @@
-# Aneka Jajanan Lestari — web menu
+# Aneka Jajanan Lestari: web menu
 
-Web menu statis: pelanggan bisa melihat menu dan harga, mencari, memfilter per kategori, memakai mode gelap, dan scan QR code untuk membukanya di HP. Tidak ada keranjang atau pemesanan.
+Web menu statis: pelanggan dapat melihat menu dan harga, mencari menu, membuka galeri, melihat lokasi, memakai mode gelap, dan memindai kode QR untuk membukanya di ponsel. Tidak ada keranjang atau pemesanan.
 
 ## Isi folder
 
-| File | Fungsi |
+| Berkas | Fungsi |
 | --- | --- |
 | `index.html` | Kerangka halaman |
 | `style.css` | Tampilan |
-| `menu.js` | **Data menu dan harga (file yang paling sering kamu edit)** |
-| `app.js` | Logika: filter, pencarian, mode gelap, QR code |
-| `foto/` | Taruh foto makanan di sini |
+| `menu.js` | **Data warung, menu, dan harga (berkas yang paling sering diubah)** |
+| `app.js` | Logika: dropdown menu, pencarian, galeri, mode gelap, kode QR |
+| `foto/` | Tempat foto warung dan makanan |
 
-## Ganti menu atau harga
+## Foto yang perlu diunggah
 
-Buka `menu.js`. Setiap menu adalah satu blok. Contoh menu dengan satu harga:
+Taruh foto di folder `foto/` dengan nama berikut. Foto yang belum ada tidak membuat web error; yang tampil hanya kotak "Foto belum tersedia".
+
+**Foto warung (3 foto):**
+
+- `galeri-1.jpg`: tampil di bagian Galeri **dan** menjadi latar bagian paling atas halaman, jadi pilih foto warung tampak depan yang paling bagus.
+- `galeri-2.jpg`
+- `galeri-3.jpg`
+
+**Foto makanan (opsional):** `seblak.jpg`, `telor-gulung.jpg`, `makaroni-telur.jpg`, `indomie.jpg`, `minuman-sasetan.jpg`, `lemon-tea.jpg`.
+
+Saran: foto mendatar dengan lebar sekitar 1200 px dan ukuran di bawah 300 KB agar cepat dibuka di ponsel. Jika memakai format lain (misalnya `.png`), ubah ekstensinya di `menu.js`.
+
+## Mengubah informasi warung
+
+Buka `menu.js`, bagian `window.SHOP`:
+
+- `name`, `tagline`: nama dan kalimat singkat di bagian atas.
+- `address`, `hours`, `mapsUrl`: alamat, jam buka, dan tautan Google Maps (bagian Lokasi).
+- `whatsapp`: isi dengan nomor format internasional tanpa tanda plus, misalnya `6281234567890`. Jika diisi, tombol WhatsApp muncul di bagian Lokasi. Jika kosong, tombolnya tidak tampil.
+- `about`: paragraf di bagian Tentang.
+- `gallery`: daftar foto galeri. Boleh ditambah atau dikurangi.
+- `heroPhoto`: foto latar bagian atas. Jika berkasnya belum ada, latar tenda dipakai.
+
+Bagian Galeri, Lokasi, dan Tentang otomatis tidak tampil jika isinya dikosongkan.
+
+## Mengubah menu atau harga
+
+Di `menu.js`, setiap menu adalah satu blok. Contoh menu dengan satu harga:
 
 ```js
 {
@@ -28,40 +55,27 @@ Buka `menu.js`. Setiap menu adalah satu blok. Contoh menu dengan satu harga:
 
 Aturan harga:
 
-- `min: 5000, from: true` tampil "mulai Rp 5.000"
-- `min: 2000, max: 3000` tampil "Rp 2.000–3.000"
-- `min: 2500, add: true` tampil "+ Rp 2.500" (untuk tambahan seperti telur)
+- `min: 5000, from: true` tampil "mulai dari Rp5.000"
+- `min: 2000, max: 3000` tampil "Rp2.000–3.000"
+- `min: 2500, add: true` tampil "+ Rp2.500" (untuk tambahan seperti telur)
 - Untuk menu dengan beberapa pilihan, pakai `variants` (lihat Indomie dan lemon tea di `menu.js`).
 
-Untuk menambah menu, salin satu blok, ganti isinya, lalu tambahkan koma di antara blok. Kategori harus sama dengan salah satu nama di daftar `CATEGORIES` di bagian atas file. Untuk menambah kategori baru, tambahkan namanya di daftar itu.
+Untuk menambah menu, salin satu blok, ganti isinya, lalu beri koma di antara blok. Nilai `category` harus sama dengan salah satu nama di daftar `CATEGORIES` di bagian atas berkas. Kategori baru otomatis muncul di dropdown Menu setelah namanya ditambahkan ke daftar itu.
 
-## Tambah foto
+## Memasang di GitHub Pages
 
-1. Taruh foto di folder `foto/`.
-2. Nama file harus sama dengan yang tertulis di `photo` pada `menu.js`. Nama yang sudah disiapkan:
-   - `seblak.jpg`
-   - `telor-gulung.jpg`
-   - `makaroni-telur.jpg`
-   - `indomie.jpg`
-   - `minuman-sasetan.jpg`
-   - `lemon-tea.jpg`
-3. Selama foto belum ada, halaman menampilkan kotak "Foto belum ada".
+1. Unggah semua isi folder ini ke repository GitHub (berkas harus berada di tingkat paling atas repository).
+2. Buka **Settings → Pages** milik repository, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu **Save**.
+3. Tunggu 1–2 menit. Alamat web muncul di halaman itu.
 
-Saran: pakai foto persegi, lebar sekitar 600 px, ukuran di bawah 200 KB supaya cepat dibuka di HP. Kalau memakai format lain (misalnya `.png` atau `.webp`), ubah juga ekstensinya di `menu.js`.
+Setiap kali berkas diganti di GitHub (unggah ulang atau edit), web otomatis diperbarui dalam 1–2 menit.
 
-## Pasang di GitHub Pages
+## Kode QR
 
-1. Buat repository baru di GitHub, misalnya `menu-warung`.
-2. Upload semua isi folder ini (`index.html`, `style.css`, `menu.js`, `app.js`, folder `foto`).
-3. Buka **Settings → Pages**. Di bagian **Build and deployment**, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu **Save**.
-4. Tunggu 1–2 menit. Alamat webnya muncul di halaman itu, biasanya `https://username.github.io/menu-warung/`.
+Tombol **Kode QR** di bilah atas membuat QR dari alamat halaman yang sedang dibuka, lalu dapat diunduh sebagai PNG untuk dicetak.
 
-## QR code
+- Buat QR setelah web daring, dengan membuka alamat GitHub Pages-nya.
+- Jika nanti memakai domain sendiri, isi `siteUrl` di `menu.js` agar QR selalu memakai alamat itu.
+- Setelah dicetak, pindai dulu dengan ponsel sebelum dibagikan.
 
-Tombol **QR code** di bagian atas halaman membuat QR dari alamat halaman yang sedang dibuka, lalu bisa diunduh sebagai PNG untuk dicetak dan ditaruh di meja.
-
-- Buat QR setelah web online, dengan membuka alamat GitHub Pages-nya, supaya QR mengarah ke alamat yang benar.
-- Kalau nanti memakai domain sendiri, isi `siteUrl` di `menu.js` agar QR selalu memakai alamat itu.
-- Setelah dicetak, coba scan dulu dengan HP sebelum dibagikan.
-
-QR code dibuat dengan pustaka qrcodejs yang dimuat dari internet (cdnjs). Bagian lain web tidak butuh internet, kecuali font.
+Pustaka QR dimuat dari internet (cdnjs), begitu pula font judul. Bagian lain web tidak memerlukan internet.
